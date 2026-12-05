@@ -1,4 +1,4 @@
-// Biểu mẫu thêm/sửa dùng chung cho cả khách hàng và quản trị.
+
 let _cb = null;
 function form(title, fields, vals, cb) {
   _cb = cb;

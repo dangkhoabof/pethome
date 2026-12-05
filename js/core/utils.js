@@ -1,4 +1,4 @@
-// Hàm tiện ích dùng chung: định dạng tiền, ngày, thông báo nhanh (toast), hộp thoại (modal).
+
 const $ = (s) => document.querySelector(s);
 const esc = (s) =>
   String(s ?? "").replace(

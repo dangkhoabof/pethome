@@ -1,4 +1,4 @@
-// Trạng thái giao diện hiện tại (đang xem trang nào, ai đăng nhập, bước đặt lịch).
+
 const S = {
   mode: "khach",
   view: "home",

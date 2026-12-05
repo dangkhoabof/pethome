@@ -47,11 +47,33 @@ function petForm(id) {
   );
 }
 
-// Xóa một thú cưng.
+
 function delPet(id) {
+  const p = D.pets.find((x) => x.id === id);
+  if (!p) return;
+  // Lịch hẹn lưu tên thú cưng (không phải id) nên đối chiếu theo tên và theo chủ lịch.
+  const busy = D.bookings.some(
+    (b) => b.cust === S.user?.name && (b.status === "cho_duyet" || b.status === "da_duyet") && b.pets.includes(p.name),
+  );
+  if (busy) {
+    toast("Không thể xóa: " + p.name + " đang có lịch hẹn. Hãy hủy lịch trước.");
+    return;
+  }
+  modal(
+    `<header><h2>Xóa hồ sơ thú cưng?</h2><button class="x" onclick="closeModal()" aria-label="Đóng">×</button></header>
+  <p>Bạn sắp xóa hồ sơ của <b>${esc(p.name)}</b>. Thao tác này không hoàn tác được.</p>
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+  <button class="btn" onclick="closeModal()">Hủy</button>
+  <button class="btn bad" onclick="doDelPet(${id})">Xóa</button></div>`,
+  );
+}
+
+// Thực hiện xóa sau khi người dùng xác nhận, đồng thời gỡ khỏi lựa chọn đang đặt lịch.
+function doDelPet(id) {
   D.pets = D.pets.filter((p) => p.id !== id);
+  if (S.book) S.book.pets = S.book.pets.filter((x) => x !== id);
+  closeModal();
   toast("Đã xóa hồ sơ");
   render();
 }
-
 /* đặt lịch: 4 bước */

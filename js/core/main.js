@@ -1,2 +1,2 @@
-// Điểm khởi động.
+
 render();

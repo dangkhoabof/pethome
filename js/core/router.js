@@ -1,4 +1,4 @@
-// Điều hướng, vẽ thanh menu, hộp thông báo, đăng xuất.
+
 const KHACH_NAV = [
   ["home", "Trang chủ"],
   ["services", "Dịch vụ"],

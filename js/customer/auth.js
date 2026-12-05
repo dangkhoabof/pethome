@@ -17,13 +17,13 @@ V.auth = () => {
  ${L ? `<div class="muted" style="font-size:13px;display:grid;gap:6px"><span>Tài khoản mẫu, bấm để điền sẵn:</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="chip" onclick="fillAcc('mai.nguyen@example.com','12345678')">Khách hàng</button><button type="button" class="chip" onclick="fillAcc('admin@pethome.vn','admin123')">Quản trị viên</button></div></div>` : ""}</form></div>`;
 };
 
-// Nút "Khách hàng / Quản trị viên" dưới form: điền sẵn email và mật khẩu mẫu để thử.
+
 function fillAcc(e, p) {
   $("#a-email").value = e;
   $("#a-pass").value = p;
 }
 
-// Khi bấm nút Đăng nhập / Tạo tài khoản: kiểm tra dữ liệu nhập, rồi quyết định vào giao diện quản trị hay khách hàng.
+
 function doAuth(e) {
   e.preventDefault();
   const L = S.auth === "login";
