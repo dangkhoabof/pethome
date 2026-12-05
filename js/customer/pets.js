@@ -1,0 +1,57 @@
+// Hồ sơ thú cưng: xem, thêm, sửa, xóa.
+
+// Danh sách ô nhập của form thú cưng (tên, loài, cân nặng, giới tính, sức khỏe, tính cách).
+const PET_FIELDS = [
+  { k: "name", l: "Tên thú cưng", req: 1 },
+  { k: "species", l: "Loài", t: "select", o: ["Chó", "Mèo", "Khác"] },
+  { k: "weight", l: "Cân nặng (kg)", t: "number" },
+  { k: "gender", l: "Giới tính", t: "select", o: ["Đực", "Cái"] },
+  { k: "health", l: "Tình trạng sức khỏe", t: "area" },
+  { k: "trait", l: "Tính cách", t: "area" },
+];
+
+// MÀN HÌNH: Hồ sơ thú cưng.
+V.pets = () => {
+  if (!S.user)
+    return `<div class="empty">Bạn cần đăng nhập để quản lý hồ sơ thú cưng.<br><br><button class="btn pri" onclick="needLogin('pets')">Đăng nhập</button></div>`;
+  return `<div class="sec-head"><div><h1 style="font-size:34px">Hồ sơ thú cưng</h1><p class="muted">Nhân viên xem hồ sơ này trước khi đến nhà bạn.</p></div><button class="btn pri" onclick="petForm()">Thêm thú cưng</button></div>
+ ${
+   D.pets.length
+     ? `<div class="grid">${D.pets
+         .map(
+           (
+             p,
+           ) => `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(p.name)}</h3><span class="tag acc">${esc(p.species)}</span></div>
+ <p class="muted num">${p.weight} kg · ${esc(p.gender)}</p><p><b>Sức khỏe:</b> ${esc(p.health) || "Chưa ghi"}</p><p><b>Tính cách:</b> ${esc(p.trait) || "Chưa ghi"}</p>
+ <div style="display:flex;gap:6px;margin-top:auto"><button class="btn sm" onclick="petForm(${p.id})">Sửa</button><button class="btn sm bad" onclick="delPet(${p.id})">Xóa</button></div></div>`,
+         )
+         .join("")}</div>`
+     : '<div class="empty">Chưa có thú cưng nào. Thêm hồ sơ đầu tiên để đặt lịch.</div>'
+ }`;
+};
+
+// Mở form thêm thú cưng (không có id) hoặc sửa thú cưng (có id).
+function petForm(id) {
+  const p = D.pets.find((x) => x.id === id);
+  form(
+    p ? "Sửa hồ sơ thú cưng" : "Thêm thú cưng",
+    PET_FIELDS,
+    p || { species: "Chó", gender: "Đực" },
+    (v) => {
+      v.weight = Number(v.weight) || 0;
+      if (p) Object.assign(p, v);
+      else D.pets.push({ id: uid(), ...v });
+      toast("Đã lưu hồ sơ");
+      render();
+    },
+  );
+}
+
+// Xóa một thú cưng.
+function delPet(id) {
+  D.pets = D.pets.filter((p) => p.id !== id);
+  toast("Đã xóa hồ sơ");
+  render();
+}
+
+/* đặt lịch: 4 bước */

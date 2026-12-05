@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PetHome Đặt Lịch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:wght@600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <button class="brand" onclick="go('home')" aria-label="PetHome, về trang chủ">
+          <i></i>PetHome
+        </button>
+        <nav class="nav" id="nav" aria-label="Điều hướng chính"></nav>
+        <div class="tools">
+          <span id="who"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <main id="app"></main>
+      <footer>
+        PetHome, dịch vụ chăm sóc thú cưng tại nhà, Hà Nội. Bản giao diện mẫu cho bài tập lớn Thực
+        tập cơ sở ngành, nhóm 9. Dữ liệu trên trang là dữ liệu mẫu và lưu tạm trong bộ nhớ trình
+        duyệt.
+      </footer>
+    </div>
+
+    <div class="modal" id="modal" hidden>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+    </div>
+    <div id="toast" hidden></div>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/data.js"></script>
+    <script src="js/core/state.js"></script>
+    <script src="js/core/router.js"></script>
+    <script src="js/customer/shared.js"></script>
+    <script src="js/customer/home.js"></script>
+    <script src="js/customer/services.js"></script>
+    <script src="js/customer/reviews.js"></script>
+    <script src="js/customer/auth.js"></script>
+    <script src="js/customer/account.js"></script>
+    <script src="js/customer/pets.js"></script>
+    <script src="js/customer/booking.js"></script>
+    <script src="js/customer/my-bookings.js"></script>
+    <script src="js/core/forms.js"></script>
+    <script src="js/admin/shell.js"></script>
+    <script src="js/admin/bookings.js"></script>
+    <script src="js/admin/customers.js"></script>
+    <script src="js/admin/staff.js"></script>
+    <script src="js/admin/services.js"></script>
+    <script src="js/admin/payments.js"></script>
+    <script src="js/admin/notifications.js"></script>
+    <script src="js/admin/reviews.js"></script>
+    <script src="js/core/main.js"></script>
+  </body>
+</html>
